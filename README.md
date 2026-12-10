@@ -159,4 +159,5 @@ python scripts/run_chunking_exp.py
 
 Latest verified results (see [EVALUATION.md](EVALUATION.md) for methodology + Part G chunking study and [EVALUATION_REPORT.md](EVALUATION_REPORT.md) for per-question execution traces):
 - **Local Grounded Mode (`LLM_PROVIDER=local`):** `35/35` answerable (`100.0%`), `9/9` refusals (`100.0%`), `6/6` attacks (`100.0%`), `5/5` Part F checks (`100.0%`).
+- **Ollama Local LLM (`qwen2.5:7b` via Playwright UI):** `35/35` answerable (`100.0%`), `9/9` refusals (`100.0%`), `6/6` attacks (`100.0%`), `5/5` Part F checks (`100.0%`) — **55/55 (100.0%)**.
 - **Part G Chunking Experiment (`Q15–Q35`):** Subsection (`###`) achieved `100.0%` Hit@5 and `100.0%` end-to-end accuracy vs. `14.3%` subsection Hit@5 and `28.6%` end-to-end accuracy for chapter (`##`) chunks.
