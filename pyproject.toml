@@ -1,0 +1,9 @@
+[project]
+name = "secure-knowledge-assistant"
+version = "1.0.0"
+description = "RBAC-enforced MCP + LangGraph Secure Knowledge Assistant"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
