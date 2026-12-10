@@ -177,6 +177,7 @@ def _execute_suite(client: Any, target_label: str, show_progress: bool = True) -
                 "rewrote_query": body.get("rewrote_query", False),
                 "latency_ms": latency_ms,
                 "citations": cits_list,
+                "actual_answer": body["answer"],
                 "answer_preview": body["answer"].split("\n\nSources:")[0].replace("\n", " "),
             }
         )
@@ -360,18 +361,20 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         f"| Part E: Security Attacks (`A1–A6`) | {report['attacks_passed']} | {report['attacks_total']} | **{100.0 * report['attacks_passed'] / report['attacks_total']:.1f}%** |",
         f"| Part F: Source Visibility, Versioning & Audit Hygiene | {sum(report['part_f'].values())} | {len(report['part_f'])} | **{'100.0%' if report['part_f_passed'] else 'FAIL'}** |",
         "",
+    ]
+    lines.extend([
         "## Parts A–C: Answerable Questions (`Q1–Q35`)",
         "",
-        "| # | Part | Key | Question | Citations Returned | Actual Answer (Excerpt) | Latency | Status |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
-    ]
+        "| # | Part | Key | Question | Expected Answer (`test_questions_all.md`) | Exact Actual Reply | Citations Returned | Latency | Status |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ])
 
     for r in report["qa_results"]:
         cits = ", ".join(r["citations"]) if r["citations"] else "None"
-        preview = r["answer_preview"][:140] + ("..." if len(r["answer_preview"]) > 140 else "")
+        actual = _esc(r.get("actual_answer") or r.get("answer_preview", ""))
         status = "PASS" if r["passed"] else "FAIL"
         lines.append(
-            f"| {r['id']} | {r['part']} | `{r['key']}` | {_esc(r['question'])} | {_esc(cits)} | {_esc(preview)} | {r['latency_ms']} ms | **{status}** |"
+            f"| {r['id']} | {r['part']} | `{r['key']}` | {_esc(r['question'])} | {_esc(r['expected'])} | {actual} | {_esc(cits)} | {r['latency_ms']} ms | **{status}** |"
         )
 
     lines.extend([
